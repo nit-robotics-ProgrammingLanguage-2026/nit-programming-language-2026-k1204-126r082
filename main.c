@@ -1,15 +1,30 @@
+
 #include <stdio.h>
 
-int f(int a, int b)
+int combination(int total_count, int select_count)
 {
-    if (b == 0 || b == a) return 1;
-    return f(a - 1, b - 1) + f(a - 1, b);
+    // 0個選ぶ場合と全部選ぶ場合は1を返す
+    if (select_count == 0 || select_count == total_count)
+    {
+        return 1;
+    }
+
+    // 組合せの数を再帰的に求める
+    return combination(total_count - 1, select_count - 1)
+         + combination(total_count - 1, select_count);
 }
 
 int main(void)
 {
-    int x, y;
-    if (scanf("%d %d", &x, &y) != 2) return 0;
-    printf("%d\n", f(x, y));
+    int total_count;
+    int select_count;
+
+    if (scanf("%d %d", &total_count, &select_count) != 2)
+    {
+        return 0;
+    }
+
+    printf("%d\n", combination(total_count, select_count));
+
     return 0;
 }
